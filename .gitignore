@@ -1,0 +1,12 @@
+# Root Git Ignore
+.env
+.env.local
+*.py[cod]
+__pycache__/
+node_modules/
+dist/
+.venv/
+env/
+venv/
+backend/data/uploads/*
+!backend/data/uploads/.gitkeep

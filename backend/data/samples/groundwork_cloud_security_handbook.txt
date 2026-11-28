@@ -1,0 +1,18 @@
+# Groundwork Cloud Security & Incident Response Handbook
+Document ID: SEC-2026-CLOUD-04
+Classification: Internal Restricted
+
+1. Incident Severity Definitions and SLA
+Groundwork classifies operational and security incidents into three distinct tiers:
+- Severity 1 (Critical): Total outage of document retrieval service, active data exfiltration, or breach of vector storage keys. Immediate response SLA: 15 minutes. Incident Commander required.
+- Severity 2 (Major): Degradation in embedding generation rate limits (429 storm), partial vector index downtime, or elevated latency exceeding 3,000ms. Response SLA: 60 minutes.
+- Severity 3 (Minor): Non-blocking UI defects or transient pipeline retry events. Response SLA: 24 hours.
+
+2. Data Retention and Encryption Policies
+All data stored in MongoDB Atlas is encrypted at rest using AES-256 and in transit via TLS 1.3.
+- Raw operational logs stored in the logs collection are subject to a strict 30-day automatic retention lifecycle.
+- Deleted document chunks are permanently expunged immediately without soft-deletion recovery windows.
+- Database backups are taken daily at 02:00 UTC and replicated across secondary geographic regions.
+
+3. Access Management and Multi-Factor Authentication
+Access to production MongoDB Atlas clusters is restricted by IP allowlisting and requires hardware-backed FIDO2 / WebAuthn security keys. Service accounts authenticate using SCRAM-SHA-256 with automatically rotated secrets.

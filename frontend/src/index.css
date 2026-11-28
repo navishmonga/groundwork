@@ -1,0 +1,106 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    background-color: #EFF2F6;
+    color: #121417;
+    font-family: 'Inter', sans-serif;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+  }
+}
+
+/* Custom scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: rgba(239, 242, 246, 0.7);
+}
+::-webkit-scrollbar-thumb {
+  background: #CBD2DE;
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #949BA6;
+}
+
+/* Dark scrollbars for dark bento cards */
+.dark-scroll::-webkit-scrollbar-track {
+  background: rgba(24, 27, 32, 0.8);
+}
+.dark-scroll::-webkit-scrollbar-thumb {
+  background: #323742;
+  border-radius: 9999px;
+}
+.dark-scroll::-webkit-scrollbar-thumb:hover {
+  background: #4A5161;
+}
+
+/* Diagonal hatched texture for chart bars (from reference image) */
+.bar-hatched {
+  background: repeating-linear-gradient(
+    45deg,
+    #252932,
+    #252932 3px,
+    #1d2027 3px,
+    #1d2027 6px
+  );
+}
+
+/* Subtle pulse */
+@keyframes pulseSubtle {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.5; }
+}
+
+.animate-pulse-subtle {
+  animation: pulseSubtle 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+/* ChatGPT style blinking caret */
+@keyframes caretBlink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+
+.animate-caret {
+  animation: caretBlink 0.8s ease-in-out infinite;
+}
+
+/* Shimmer animation for loading bars & skeletons */
+@keyframes shimmerSweep {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+.animate-shimmer {
+  background: linear-gradient(
+    90deg,
+    rgba(203, 247, 56, 0.2) 0%,
+    rgba(178, 177, 255, 0.6) 50%,
+    rgba(203, 247, 56, 0.2) 100%
+  );
+  background-size: 200% 100%;
+  animation: shimmerSweep 1.8s infinite linear;
+}
+
+.animate-shimmer-subtle {
+  background: linear-gradient(
+    90deg,
+    #f3f4f6 0%,
+    #e5e7eb 50%,
+    #f3f4f6 100%
+  );
+  background-size: 200% 100%;
+  animation: shimmerSweep 1.5s infinite linear;
+}

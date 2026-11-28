@@ -1,0 +1,11 @@
+# Backend Git Ignore
+.env
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.pytest_cache/
+.coverage
+htmlcov/
+data/uploads/*
+!data/uploads/.gitkeep

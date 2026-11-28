@@ -1,0 +1,23 @@
+# Groundwork AI Document Intelligence Architecture Specification
+Document ID: SPEC-2026-RAG-01
+Author: Principal AI Systems Architect
+Status: Approved Implementation Standard
+
+1. System Architecture Overview
+The Groundwork Document Intelligence Platform provides production-grade Retrieval-Augmented Generation (RAG) over heterogeneous documents. The core pipeline consists of:
+- Document Ingestion: Asynchronous background ingestion supporting multi-format parsing for PDF, DOCX, and TXT files.
+- Text Normalization and Chunking: Sentence-aware sliding-window chunking with a default target of 800 characters and 150 characters of contextual overlap.
+- Embedding Generation: 768-dimensional dense vectors generated via Matryoshka Representation Learning using the gemini-embedding-001 model, with swappable provider abstraction.
+- Swappable Vector Retrieval: MongoDB Atlas Vector Search using the $vectorSearch aggregation stage with pre-filtering on workspace_id, coupled with an automatic in-process cosine similarity fallback (BruteForceVectorStore) for community MongoDB instances.
+- Grounded Answer Generation: Streaming generation using gemini-3.1-flash-lite over Server-Sent Events (SSE).
+
+2. Citation Integrity and Grounding Constraints
+To eliminate hallucinations and earn enterprise user trust, the RAG query engine enforces:
+- Strict Grounding: The model is instructed to answer solely from retrieved context blocks. If the context does not contain sufficient facts to answer the prompt, the engine explicitly outputs: "I don't have enough information in the provided documents to answer this."
+- Citation Mapping: Every cited claim references explicit document provenance tags [Source N], which are dynamically mapped to document IDs, filenames, page numbers, and exact text excerpts.
+
+3. Observability and Performance SLA
+The system enforces strict latency and quality metrics:
+- Chunk retrieval SLA: < 120ms P95 over 50,000 indexed chunks.
+- First token SSE streaming latency: < 450ms.
+- Structured request logging: All requests, latencies, and token usages are persisted in the MongoDB logs collection.

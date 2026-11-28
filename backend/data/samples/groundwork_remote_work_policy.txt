@@ -1,0 +1,20 @@
+# Groundwork Global Remote Work & Digital Workspace Policy
+Document ID: POL-2026-REMOTE
+Effective Date: January 1, 2026
+Approved By: Operations & Information Security Committee
+
+1. Eligibility and Core Working Hours
+All full-time and contractual team members at Groundwork are eligible for remote work. Team members are expected to maintain synchronicity during Core Collaboration Hours, defined strictly as 10:00 AM to 4:00 PM UTC, Monday through Thursday. Fridays are designated as Focus Days with zero scheduled internal meetings.
+
+2. Home Office Technology Stipend
+Groundwork provides an initial remote office setup allowance of $1,500 USD upon hire. In addition, an annual recurring digital ergonomics and home office stipend of $750 USD is disbursed on the first pay cycle of each calendar year. Eligible expenses include ergonomic seating, secondary 4K monitors, noise-canceling headsets, and high-speed broadband upgrades. Receipts must be uploaded to the portal within 30 days of purchase.
+
+3. Information Security and VPN Requirements
+When accessing internal document intelligence repositories, production MongoDB databases, or customer data, all devices must run company-managed mobile device management (MDM) software with active disk encryption (FileVault or BitLocker). Connecting via public Wi-Fi networks (airports, cafes, hotels) requires enabling the Groundwork Zero-Trust WireGuard VPN tunnel at all times. Passwords must be at least 14 characters long and rotated every 90 days.
+
+4. Data Privacy and Document Classification
+All documents ingested into Groundwork workspace intelligence engines are classified into three tiers:
+- Public: Marketing assets and open technical whitepapers.
+- Internal Restricted: Product specifications, internal roadmaps, and employee compensation guidelines.
+- Confidential: Customer Personally Identifiable Information (PII) and vector store encryption keys.
+Confidential documents must never be exported to unapproved personal storage devices or consumer cloud drives.

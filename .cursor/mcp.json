@@ -1,0 +1,21 @@
+{
+  "mcpServers": {
+    "mongodb-mcp-server": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "mongodb-mcp-server@latest"
+      ],
+      "env": {
+        "MDB_MCP_CONNECTION_STRING": "mongodb+srv://monganavishkumar_db_user:TSWOYeCkZEVwz2rR@cluster0.ub8t9ci.mongodb.net/"
+      }
+    },
+    "shadcn": {
+      "command": "npx",
+      "args": [
+        "shadcn@latest",
+        "mcp"
+      ]
+    }
+  }
+}
